@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# PyInstaller 빌드 결과물
+build/
+dist/
+*.spec
+
+# 아이콘 (자동 생성됨)
+icon.png
+icon.ico
+icon.icns
+icon.iconset/
+
+# 기타
+.DS_Store
+*.log
