@@ -54,7 +54,7 @@ if exist icon.ico (
 
 set DATA_OPT=
 if exist icon.png (
-    set DATA_OPT=--add-data "icon.png;."
+    set DATA_OPT=--add-data icon.png;.
 )
 
 :: ── PyInstaller 빌드 ──────────────────────────────
@@ -82,6 +82,7 @@ pyinstaller ^
     --hidden-import PIL._tkinter_finder ^
     --collect-all customtkinter ^
     --collect-all PIL ^
+    --collect-all openpyxl ^
     main.py
 
 if errorlevel 1 (

@@ -32,7 +32,7 @@ jobs:
           if (Test-Path "icon.ico") { $iconOpt = "--icon=icon.ico" }
           if (Test-Path "icon.png") { $dataOpt = "--add-data=icon.png;." }
 
-          $args = @(
+          $pyiArgs = @(
             "--onefile", "--windowed",
             "--name", "행정검수기",
             "--hidden-import", "customtkinter",
@@ -48,12 +48,13 @@ jobs:
             "--hidden-import", "PIL._tkinter_finder",
             "--collect-all", "customtkinter",
             "--collect-all", "PIL",
+            "--collect-all", "openpyxl",
             "main.py"
           )
-          if ($iconOpt) { $args += $iconOpt }
-          if ($dataOpt) { $args += $dataOpt }
+          if ($iconOpt) { $pyiArgs += $iconOpt }
+          if ($dataOpt) { $pyiArgs += $dataOpt }
 
-          pyinstaller @args
+          pyinstaller @pyiArgs
 
       - name: EXE 업로드 (다운로드용)
         uses: actions/upload-artifact@v4
