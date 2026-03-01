@@ -58,6 +58,6 @@ jobs:
       - name: EXE 업로드 (다운로드용)
         uses: actions/upload-artifact@v4
         with:
-          name: 행정검수기-Windows
+          name: haengjeong-Windows
           path: dist/행정검수기.exe
           retention-days: 30   # 30일간 보관
