@@ -1,0 +1,63 @@
+name: Windows EXE 빌드
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:   # GitHub 웹에서 수동 실행 버튼
+
+jobs:
+  build:
+    runs-on: windows-latest   # GitHub의 무료 Windows 서버 사용
+
+    steps:
+      - name: 소스 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: Python 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: 아이콘 생성
+        run: python -c "from main import ensure_icon; ensure_icon()"
+
+      - name: EXE 빌드
+        shell: pwsh
+        run: |
+          $iconOpt = ""
+          $dataOpt = ""
+          if (Test-Path "icon.ico") { $iconOpt = "--icon=icon.ico" }
+          if (Test-Path "icon.png") { $dataOpt = "--add-data=icon.png;." }
+
+          $args = @(
+            "--onefile", "--windowed",
+            "--name", "행정검수기",
+            "--hidden-import", "customtkinter",
+            "--hidden-import", "openpyxl",
+            "--hidden-import", "openpyxl.styles",
+            "--hidden-import", "openpyxl.utils",
+            "--hidden-import", "pandas",
+            "--hidden-import", "PIL",
+            "--hidden-import", "PIL.Image",
+            "--hidden-import", "PIL.ImageDraw",
+            "--hidden-import", "PIL.ImageFont",
+            "--hidden-import", "PIL.ImageTk",
+            "--hidden-import", "PIL._tkinter_finder",
+            "--collect-all", "customtkinter",
+            "--collect-all", "PIL",
+            "main.py"
+          )
+          if ($iconOpt) { $args += $iconOpt }
+          if ($dataOpt) { $args += $dataOpt }
+
+          pyinstaller @args
+
+      - name: EXE 업로드 (다운로드용)
+        uses: actions/upload-artifact@v4
+        with:
+          name: 행정검수기-Windows
+          path: dist/행정검수기.exe
+          retention-days: 30   # 30일간 보관
